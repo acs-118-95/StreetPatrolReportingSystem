@@ -13,26 +13,67 @@ public class Main {
         int number = sc.nextInt();
         sc.nextLine();
 
-        if (number != 1 && number != 2){
-            System.out.println("Invalid Selection");
-            return;
+        while (number != 1 && number != 2){
+            System.out.println("Invalid Selection. Select a valid number.");
+            number = sc.nextInt();
+            sc.nextLine();
         }
 
         System.out.println("Enter Your Vehicle ID: ");
         String vehicleID = sc.nextLine();
+
+        if (number == 1){
+            ScooterReport.defectTypes();
+        } else {
+            EBikeReport.defectTypes();
+        }
+
         System.out.println("Enter Your Defect: ");
-        String defect = sc.nextLine();
+        int defectnum = sc.nextInt();
+        sc.nextLine();
+        while (defectnum < 1 || defectnum > 10) {
+            System.out.println("Invalid selection. Please select a valid number.");
+            defectnum = sc.nextInt();
+            sc.nextLine();
+        }
+        String defect = "";
+
+        String[] scooterDefects = {
+                "License plate damage.", "Reflector damage.", "Indicator damage.",
+                "Headlight damage.", "Taillight damage.", "Fender damage.", "Tyre damage.",
+                "Brake damage.", "Handle misalignment.", "Other."
+        };
+
+        String[] bikeDefects = {
+                "Basket damage.", "Headlight damage.", "Taillight damage.", "Seat damage.",
+                "Pedal damage.", "Reflector damage.", "Tyre damage.", "Brake damage.",
+                "Fender damage.", "Other."
+        };
+
+        if (number == 1) {
+            if (defectnum >= 1 && defectnum <= 10) {
+                defect = scooterDefects[defectnum - 1];
+            }
+        } else {
+            if (defectnum >= 1 && defectnum <= 10) {
+                defect = bikeDefects[defectnum - 1];
+            }
+        }
+
+        if (defectnum == 10) {
+            System.out.println("Please describe the issue:");
+            defect = sc.nextLine();
+        }
+
         System.out.println("Enter Your Location: ");
         String location = sc.nextLine();
 
         if  (number == 1){
             ScooterReport scooter = new ScooterReport(vehicleID, defect, location);
             scooter.displayInfo();
-        } else if  (number == 2){
+        } else {
             EBikeReport bike = new EBikeReport(vehicleID, defect, location);
             bike.displayInfo();
-        } else {
-            System.out.println("Invalid Selection");
         }
 
     }
