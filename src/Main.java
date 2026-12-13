@@ -8,12 +8,13 @@ public class Main {
         System.out.println("Select the vehicle: ");
         System.out.println("1. E-Scooter");
         System.out.println("2. E-Bike");
+        System.out.println("3. E-Bike Light");
         System.out.println("Enter the number: ");
 
         int number = sc.nextInt();
         sc.nextLine();
 
-        while (number != 1 && number != 2){
+        while (number != 1 && number != 2 && number != 3){
             System.out.println("Invalid Selection. Select a valid number.");
             number = sc.nextInt();
             sc.nextLine();
@@ -51,13 +52,9 @@ public class Main {
         };
 
         if (number == 1) {
-            if (defectnum >= 1 && defectnum <= 10) {
-                defect = scooterDefects[defectnum - 1];
-            }
+            defect = scooterDefects[defectnum - 1];
         } else {
-            if (defectnum >= 1 && defectnum <= 10) {
-                defect = bikeDefects[defectnum - 1];
-            }
+            defect = bikeDefects[defectnum - 1];
         }
 
         if (defectnum == 10) {
@@ -71,9 +68,12 @@ public class Main {
         if  (number == 1){
             ScooterReport scooter = new ScooterReport(vehicleID, defect, location);
             scooter.displayInfo();
-        } else {
+        } else if (number == 2){
             EBikeReport bike = new EBikeReport(vehicleID, defect, location);
             bike.displayInfo();
+        } else {
+            EBikeLightReport bikeLight = new EBikeLightReport(vehicleID, defect, location);
+            bikeLight.displayInfo();
         }
 
     }

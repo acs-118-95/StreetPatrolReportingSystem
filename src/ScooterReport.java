@@ -1,4 +1,5 @@
 public class ScooterReport {
+    
     private String vehicleID;
     private String defect;
     private String location;
