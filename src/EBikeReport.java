@@ -1,18 +1,12 @@
-public class EBikeReport {
-
-    private String vehicleID;
-    private String defect;
-    private String location;
+public class EBikeReport extends PatrolReport{
 
     public EBikeReport(String vehicleID, String defect, String location) {
-        this.vehicleID = vehicleID;
-        this.defect = defect;
-        this.location = location;
+        super(vehicleID, defect, location);
     }
-    public void displayInfo() {
-        System.out.println("Vehicle ID: " + vehicleID);
-        System.out.println("Defect: " + defect);
-        System.out.println("Location: " + location);
+
+    @Override
+    public String getVehicleType() {
+        return "E-Bike";
     }
 
     public static void defectTypes(){

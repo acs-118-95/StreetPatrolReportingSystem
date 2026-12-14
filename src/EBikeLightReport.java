@@ -4,4 +4,9 @@ public class EBikeLightReport extends EBikeReport{
         super(vehicleId, defect, location);
     }
 
+    @Override
+    public String getVehicleType() {
+        return "E-Bike Light";
+    }
+
 }
