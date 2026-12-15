@@ -12,6 +12,16 @@ public abstract class PatrolReport {
 
     public abstract String getVehicleType();
 
+    public String getVehicleID() {
+        return vehicleID;
+    }
+    public String getDefect() {
+        return defect;
+    }
+    public String getLocation() {
+        return location;
+    }
+
     public void displayInfo() {
         System.out.println("Vehicle Type: " + getVehicleType());
         System.out.println("Vehicle ID: " + vehicleID);

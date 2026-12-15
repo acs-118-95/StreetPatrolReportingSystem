@@ -9,23 +9,34 @@ public class Main {
         System.out.println("1. E-Scooter");
         System.out.println("2. E-Bike");
         System.out.println("3. E-Bike Light");
+        System.out.println("4. View All Reports");
         System.out.println("Enter the number: ");
 
         int number = sc.nextInt();
         sc.nextLine();
 
-        while (number != 1 && number != 2 && number != 3){
+        while (number != 1 && number != 2 && number != 3 && number != 4){
             System.out.println("Invalid Selection. Select a valid number.");
             number = sc.nextInt();
             sc.nextLine();
         }
+
+        ReportsManager manager = new ReportsManager();
+        manager.loadReports();
+
+        if (number == 4){
+            manager.viewReports();
+            return;
+        }
+
+
 
         System.out.println("Enter Your Vehicle ID: ");
         String vehicleID = sc.nextLine();
 
         if (number == 1){
             ScooterReport.defectTypes();
-        } else {
+        } else{
             EBikeReport.defectTypes();
         }
 
@@ -37,7 +48,7 @@ public class Main {
             defectnum = sc.nextInt();
             sc.nextLine();
         }
-        String defect = "";
+        String defect;
 
         String[] scooterDefects = {
                 "License plate damage.", "Reflector damage.", "Indicator damage.",
@@ -68,12 +79,23 @@ public class Main {
         if  (number == 1){
             ScooterReport scooter = new ScooterReport(vehicleID, defect, location);
             scooter.displayInfo();
+
+            manager.addReport(scooter);
+            manager.saveReports();
+
         } else if (number == 2){
             EBikeReport bike = new EBikeReport(vehicleID, defect, location);
             bike.displayInfo();
+
+            manager.addReport(bike);
+            manager.saveReports();
+
         } else {
             EBikeLightReport bikeLight = new EBikeLightReport(vehicleID, defect, location);
             bikeLight.displayInfo();
+
+            manager.addReport(bikeLight);
+            manager.saveReports();
         }
 
     }

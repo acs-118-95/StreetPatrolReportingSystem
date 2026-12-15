@@ -22,5 +22,4 @@ public class EBikeReport extends PatrolReport{
         System.out.println("9. Fender damage.");
         System.out.println("10. Other.");
     }
-
 }
