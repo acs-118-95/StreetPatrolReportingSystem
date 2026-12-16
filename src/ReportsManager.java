@@ -12,6 +12,16 @@ public class ReportsManager {
     public void addReport(PatrolReport report) {
         defReports.add(report);
     }
+
+    public boolean isDuplicate(String vehicleId) {
+        for (PatrolReport existingReport : defReports) {
+            if (existingReport.getVehicleID().equalsIgnoreCase(vehicleId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void saveReports() {
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter("reports.txt"));

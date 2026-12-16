@@ -34,6 +34,11 @@ public class Main {
         System.out.println("Enter Your Vehicle ID: ");
         String vehicleID = sc.nextLine();
 
+        if (manager.isDuplicate(vehicleID)){
+            System.out.println("Vehicle ID already exists.");
+            return;
+        }
+
         if (number == 1){
             ScooterReport.defectTypes();
         } else{
