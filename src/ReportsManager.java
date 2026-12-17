@@ -13,6 +13,7 @@ public class ReportsManager {
         defReports.add(report);
     }
 
+    //Checks if the vehicle id is already in the saved reports
     public boolean isDuplicate(String vehicleId) {
         for (PatrolReport existingReport : defReports) {
             if (existingReport.getVehicleID().equalsIgnoreCase(vehicleId)) {
@@ -22,6 +23,7 @@ public class ReportsManager {
         return false;
     }
 
+    //Saves the report to the text file
     public void saveReports() {
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter("reports.txt"));
@@ -44,6 +46,7 @@ public class ReportsManager {
         }
     }
 
+    //Loads the already saved report
     public void loadReports() {
         try {
             BufferedReader br = new BufferedReader(new FileReader("reports.txt"));
@@ -71,6 +74,7 @@ public class ReportsManager {
         }
     }
 
+    //Lets the user view the saved report
     public void viewReports() {
         for  (PatrolReport savedReports : defReports) {
             savedReports.displayInfo();

@@ -19,7 +19,7 @@ public class ScooterReport extends PatrolReport {
         System.out.println("6. Fender damage.");
         System.out.println("7. Tyre damage.");
         System.out.println("8. Brake damage.");
-        System.out.println("9. Handel misalignment.");
+        System.out.println("9. Handle misalignment.");
         System.out.println("10. Other.");
     }
 }

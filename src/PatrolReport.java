@@ -1,5 +1,4 @@
 public abstract class PatrolReport {
-
     private String vehicleID;
     private String defect;
     private String location;
@@ -22,6 +21,7 @@ public abstract class PatrolReport {
         return location;
     }
 
+    //Displays the details for both new and saved reports.
     public void displayInfo() {
         System.out.println("Vehicle Type: " + getVehicleType());
         System.out.println("Vehicle ID: " + vehicleID);

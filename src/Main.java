@@ -24,35 +24,47 @@ public class Main {
         ReportsManager manager = new ReportsManager();
         manager.loadReports();
 
+        //Displays saved reports
         if (number == 4){
             manager.viewReports();
             return;
         }
 
-
-
         System.out.println("Enter Your Vehicle ID: ");
         String vehicleID = sc.nextLine();
 
+        //Validating user input by not accepting empty spaces
+        while (vehicleID.trim().equals("")){
+            System.out.println("Invalid Input. Please Enter Your Vehicle ID");
+            vehicleID = sc.nextLine();
+        }
+
+        //Prevents duplicate reports for the same vehicle
         if (manager.isDuplicate(vehicleID)){
             System.out.println("Vehicle ID already exists.");
             return;
         }
 
+        //Display the defects
         if (number == 1){
             ScooterReport.defectTypes();
         } else{
             EBikeReport.defectTypes();
         }
 
+        //Prompts user to enter defect number
         System.out.println("Enter Your Defect: ");
+
         int defectnum = sc.nextInt();
         sc.nextLine();
+
+        // Validating the input
         while (defectnum < 1 || defectnum > 10) {
             System.out.println("Invalid selection. Please select a valid number.");
             defectnum = sc.nextInt();
             sc.nextLine();
         }
+
         String defect;
 
         String[] scooterDefects = {
@@ -67,6 +79,7 @@ public class Main {
                 "Fender damage.", "Other."
         };
 
+        //Selects the defect from the array list
         if (number == 1) {
             defect = scooterDefects[defectnum - 1];
         } else {
@@ -76,11 +89,24 @@ public class Main {
         if (defectnum == 10) {
             System.out.println("Please describe the issue:");
             defect = sc.nextLine();
+
+            //Validating user input by not accepting empty spaces
+            while (defect.trim().equals("")){
+                System.out.println("Invalid Input. Please Enter Your Defect");
+                defect = sc.nextLine();
+            }
         }
 
         System.out.println("Enter Your Location: ");
         String location = sc.nextLine();
 
+        //Validating user input by not accepting empty spaces
+        while (location.trim().equals("")){
+            System.out.println("Invalid Input. Please Enter Your Location");
+            location = sc.nextLine();
+        }
+
+        //Vehicle report is created, and details are displayed and saved
         if  (number == 1){
             ScooterReport scooter = new ScooterReport(vehicleID, defect, location);
             scooter.displayInfo();
